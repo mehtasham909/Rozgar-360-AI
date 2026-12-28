@@ -125,3 +125,8 @@ Explain in simple Urdu how to assess a job against this profile. Provide a check
         return {"analysis":response.output_text,"disclaimer":"یہ AI کی ابتدائی رہنمائی ہے؛ حتمی اہلیت اشتہار اور recruiting department طے کرتے ہیں۔"}
     except Exception:
         raise HTTPException(502,"AI service فی الحال جواب نہیں دے سکی۔")
+from fastapi.responses import FileResponse
+
+@app.get("/", include_in_schema=False)
+def home():
+    return FileResponse("index.html")
