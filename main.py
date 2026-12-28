@@ -187,3 +187,4 @@ async def jobs_fallback2(q: str = "", city: str = "", government=None, per_page:
     if q:
         jobs = [j for j in jobs if q.lower() in (j["title"]+" "+j["organization"]).lower()]
     return {"jobs": jobs[:per_page], "count": len(jobs[:per_page]), "source_status": "connected" if jobs else "unavailable", "message": err, "attribution": "Arbeitnow, Jobicy"}
+from datetime import date, timedelta
