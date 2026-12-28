@@ -1,4 +1,56 @@
-<!doctype html>
+<!doctype html><!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rozgar 360 AI</title><style>
+body{font-family:system-ui,Arial;background:#f2f5f9;margin:0;color:#14223b}header{background:#0c3157;color:white;padding:22px;text-align:center}
+main{max-width:920px;margin:20px auto;padding:12px}.panel{background:white;padding:18px;border-radius:14px;margin:14px 0;box-shadow:0 2px 10px #0001}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}label{display:block;font-weight:600}input,select{width:100%;padding:11px;margin-top:6px;border:1px solid #dbe3ed;border-radius:8px;box-sizing:border-box}
+button{padding:11px 16px;border:0;border-radius:8px;background:#0a6b2d;color:white;font-weight:bold;cursor:pointer;margin:6px 4px}
+.btn{background:white;color:#0a6b2d;border:2px solid #0a6b2d;border-radius:20px}.btn.active{background:#0a6b2d;color:white}
+.job{border:1px solid #dbe3ed;padding:14px;border-radius:10px;margin:12px 0}.notice{background:#fff7df;color:#475569}
+</style></head><body>
+<header><h1>Rozgar 360 AI</h1><p>اپنی معلومات درج کریں، جابز کے مطابق اہلیت اور اپلائی کا طریقہ جانیں</p></header>
+<main>
+<div class="panel"><h2>1) کون سی جاب دیکھنی ہے؟</h2><div id="cats"></div></div>
+<div class="panel"><h2>2) آپ کی تعلیم کیا ہے؟</h2><div id="edus"></div></div>
+<div class="panel"><h2>3) اپنا پروفائل بنائیں</h2>
+<form id="profile">
+<input type="hidden" name="category" id="category" value="Government">
+<input type="hidden" name="education" id="education" value="Matric">
+<label>تعلیم کا شعبہ<input name="field" placeholder="مثلاً ICS, Arts, English"></label>
+<label>نمبر فیصد میں<input name="marks_percent" type="number" min="0" max="100" step=".1"></label>
+<label>عمر<input name="age" type="number" min="14" max="100"></label>
+<label>ڈومیسائل<input name="domicile" placeholder="مثلاً D.G. Khan"></label>
+<label>ضلع<input name="district" placeholder="مثلاً Lahore"></label>
+<label>جنس<select name="gender"><option value="">منتخب کریں</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+<label>تجربہ (سال)<input name="experience_years" type="number" min="0" step=".5" value="0"></label>
+<label>Skills<input name="skills" placeholder="Computer, typing, communication"></label>
+</form>
+<button id="analyze">AI سے میچ چیک کرو</button><div id="analysis"></div></div>
+<div class="panel"><h2>جابز تلاش کرو</h2>
+<label>Keyword<input id="q" placeholder="مثلاً clerk, teacher, IT"></label>
+<label>City<input id="city" placeholder="مثلاً Lahore"></label>
+<button id="load">جابز دکھاؤ</button><div id="jobs"></div></div>
+<div class="panel"><h2>سرکاری پورٹلز</h2><div id="portals"></div></div>
+<div class="panel notice"><b>نوٹ:</b> Rozgar 360 AI خود recruitment authority نہیں، ہر درخواست سے پہلے official advertisement دیکھیں۔</div>
+</main>
+<script>
+const API=(window.ROZGAR_API_BASE||"").replace(/\/$/,"");
+const categories=[["Government","سرکاری جابز"],["Remote","ریموٹ جابز"],["Private","پرائیویٹ جابز"],["Overseas","بیرون ملک جابز"]];
+const educations=[["Primary","پرائمری (5ویں)"],["Middle","مڈل (8ویں)"],["Matric","میٹرک"],["Intermediate","انٹر / FSc"],["BS","BS"],["MPhil","MPhil"],["PhD","PhD"]];
+let eduLevel=3;
+function makeButtons(){
+document.getElementById("cats").innerHTML=categories.map(c=>`<button type="button" class="btn ${document.getElementById("category").value==c[0]?'active':''}" onclick="document.getElementById('category').value='${c[0]}';makeButtons();loadJobs()">${c[1]}</button>`).join("");
+document.getElementById("edus").innerHTML=educations.map((e,i)=>`<button type="button" class="btn ${document.getElementById("education").value==e[0]?'active':''}" onclick="document.getElementById('education').value='${e[0]}';eduLevel=${i+1};makeButtons()">${e[1]}</button>`).join("");
+}
+function profileData(){const fd=new FormData(document.getElementById("profile"));const o=Object.fromEntries(fd.entries());["marks_percent","age","experience_years"].forEach(k=>o[k]=Number(o[k])||0);return o}
+document.getElementById("analyze").onclick=async()=>{const out=document.getElementById("analysis");out.textContent="AI چیک کر رہا ہے...";try{const r=await fetch(API+"/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(profileData())});const d=await r.json();out.innerHTML="<pre style='white-space:pre-wrap'>"+JSON.stringify(d,null,2)+"</pre>"}catch(e){out.textContent="AI سے جواب نہیں آیا، دوبارہ کوشش کرو"}};
+function tooHigh(j){const t=JSON.stringify(j).toLowerCase();const levels=[["phd",7],["mphil",6],["m.phil",6],["master",5],["bachelor",5],["bs ",5],["intermediate",4],["fsc",4],["matric",3]];return levels.some(x=>t.includes(x[0])&&x[1]>eduLevel)}
+async function loadJobs(){const box=document.getElementById("jobs");box.textContent="جابز آ رہی ہیں...";try{const q=document.getElementById("q").value,city=document.getElementById("city").value,cat=document.getElementById("category").value;const r=await fetch(API+`/api/jobs?q=${encodeURIComponent(q)}&city=${encodeURIComponent(city)}&category=${encodeURIComponent(cat)}`);const d=await r.json();let jobs=d.jobs||d.results||d.data||d||[];if(!Array.isArray(jobs))jobs=[];jobs=jobs.filter(j=>!tooHigh(j));box.innerHTML=jobs.length?jobs.map(j=>`<div class="job"><h3>${j.title||j.name||"Job"}</h3><p>${j.company||j.organization||""} ${j.location||j.city||""}</p><p>${j.description||""}</p>${j.url||j.link?`<a href="${j.url||j.link}" target="_blank">Apply کرو</a>`:""}</div>`).join(""):"اس آپشن میں تمہاری تعلیم کے مطابق ابھی کوئی جاب نہیں ملی"}catch(e){box.textContent="جابز نہیں آ سکیں"}}
+document.getElementById("load").onclick=loadJobs;
+["q","city"].forEach(id=>document.getElementById(id).addEventListener("keydown",e=>{if(e.key=="Enter")loadJobs()}));
+makeButtons();loadJobs();
+(async()=>{try{const d=await(await fetch(API+"/api/sources")).json();const box=document.getElementById("portals");box.innerHTML="<pre style='white-space:pre-wrap'>"+JSON.stringify(d,null,2)+"</pre>"}catch(e){}})();
+</script></body></html>
 <html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rozgar 360 AI</title><style>
 body{font-family:system-ui,Arial;background:#f2f5f9;margin:0;color:#142238}header{background:#0c3157;color:white;padding:22px;text-align:center}
