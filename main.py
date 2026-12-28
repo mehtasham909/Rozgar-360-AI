@@ -1,6 +1,3 @@
- 
-        
-
 @app.get("/", include_in_schema=False)
 def home():
     return FileResponse("index.html")
