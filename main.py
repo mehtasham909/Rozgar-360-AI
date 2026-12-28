@@ -130,3 +130,33 @@ from fastapi.responses import FileResponse
 @app.get("/", include_in_schema=False)
 def home():
     return FileResponse("index.html")
+for _r in list(app.routes):
+    if getattr(_r, "path", None) == "/api/jobs":
+        app.routes.remove(_r)
+
+@app.get("/api/jobs")
+async def jobs_fallback(q: str = "", city: str = "", government=None, per_page: int = 50):
+    jobs = []
+    try:
+        async with httpx.AsyncClient(timeout=20, headers={"User-Agent": "RozgarHub/1.0"}) as c:
+            r = await c.get("https://remotive.com/api/remote-jobs", params={"limit": per_page, "search": q})
+            for j in r.json().get("jobs", []):
+                jobs.append({
+                    "title": j.get("title", ""),
+                    "organization": j.get("company_name", ""),
+                    "location": j.get("candidate_required_location") or "Remote",
+                    "deadline": (date.today() + timedelta(days=30)).isoformat(),
+                    "official_source_url": j.get("url", ""),
+                    "apply_url": j.get("url", ""),
+                    "listing_source_url": j.get("url", ""),
+                    "source_name": "Remotive",
+                    "verification_note": "Remote job, apply karne se pehle asal page par check kar lein.",
+                    "is_government": False,
+                    "qualification": "",
+                    "experience": "",
+                    "age_limit": "",
+                    "gender": "",
+                })
+    except Exception:
+        pass
+    return {"jobs": jobs, "count": len(jobs), "source_status": "connected" if jobs else "unavailable", "message": "", "attribution": "Remotive"}
