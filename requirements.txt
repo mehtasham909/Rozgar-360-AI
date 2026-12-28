@@ -2,3 +2,5 @@ fastapi>=0.115
 uvicorn[standard]>=0.30
 httpx>=0.27
 openai>=1.50
+beautifulsoup4>=4.12
+certifi

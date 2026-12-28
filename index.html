@@ -1,43 +1,145 @@
 <!doctype html>
-<html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rozgar 360 AI</title><style>
-body{font-family:system-ui,Arial;background:#f2f5f9;margin:0;color:#142238}header{background:#0c3157;color:white;padding:22px;text-align:center}
-main{max-width:920px;margin:20px auto;padding:12px}.panel{background:white;padding:18px;border-radius:14px;margin:14px 0;box-shadow:0 2px 12px #0001}
-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}label{display:block;font-weight:600}input,select,textarea{box-sizing:border-box;width:100%;padding:10px;margin-top:5px;border:1px solid #cbd5e1;border-radius:8px}
-button{padding:11px 16px;border:0;border-radius:8px;background:#0c5ca8;color:white;font-weight:bold;cursor:pointer;margin:6px 0}button.secondary{background:#475569}
-.job{border:1px solid #dbe3ed;padding:14px;border-radius:10px;margin:12px 0}small{color:#475569}.notice{background:#fff7df;padding:12px;border-radius:9px}
-</style></head><body>
-<header><h1>Rozgar 360 AI</h1><p>اپنی معلومات درج کریں — جابز کے ماخذ اور اہلیت کی جانچ</p></header>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rozgar 360 AI — پاکستان سرکاری نوکریاں</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#01411c;--leaf:#0b7a3b;--mint:#eaf6ee;--line:#cfe5d6;--ink:#10261a;--muted:#4c6656}
+*{box-sizing:border-box}
+body{margin:0;background:var(--mint);color:var(--ink);font:18px/1.8 system-ui,"Noto Naskh Arabic",sans-serif}
+header{background:var(--green);color:#fff;text-align:center;padding:28px 16px 56px;border-bottom:6px solid var(--leaf)}
+header h1{margin:0;font-size:2.1rem}header p{margin:4px 0 0;font-size:1.15rem}
+main{max-width:1000px;margin:-32px auto 0;padding:0 14px 40px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:0 6px 20px #01411c14}
+h2{margin:0 0 12px;color:var(--green);font-size:1.4rem}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+label{display:block;font-weight:700}
+input,select{width:100%;margin-top:4px;padding:12px;font:inherit;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:3px solid #0b7a3b55;border-color:var(--leaf)}
+button,.btn{display:inline-block;font:inherit;font-weight:700;padding:11px 22px;border-radius:10px;border:2px solid var(--leaf);background:var(--leaf);color:#fff;cursor:pointer;text-decoration:none}
+button.plain{background:#fff;color:var(--leaf)}
+.actions{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+#status{font-weight:700;color:var(--green);margin:6px 4px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px;margin-bottom:18px}
+.card{background:#fff;border:1px solid var(--line);border-top:5px solid var(--leaf);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0;overflow-wrap:anywhere}
+.card h3{margin:0;font-size:1.3rem;line-height:1.4;color:var(--green)}
+.en{direction:ltr;text-align:right}
+.org{margin:0;color:var(--muted)}
+.score{align-self:flex-start;background:var(--green);color:#fff;border-radius:99px;padding:2px 16px;font-weight:700}
+.score.mid{background:#dff0e4;color:var(--green)}.score.low{background:#eee;color:#555}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:var(--mint);border-radius:8px;padding:0 10px;font-size:.95rem}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}dt{font-weight:700}dd{margin:0;text-align:right;unicode-bidi:plaintext}
+ul{margin:0;padding:8px 26px 8px 10px;background:var(--mint);border-radius:10px;font-size:1rem}
+.card .btn{margin-top:auto;text-align:center}
+.sources p{margin:6px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:6px}
+a{color:var(--leaf)}a.btn{color:#fff}
+.warn{background:#fff;border-inline-start:6px solid var(--green)}
+.hidden{display:none}
+@media(max-width:520px){body{font-size:17px}header h1{font-size:1.7rem}.panel{padding:14px}button{width:100%}}
+</style>
+</head>
+<body>
+<header><h1>Rozgar 360 AI 🇵🇰</h1><p>پاکستان کی سرکاری نوکریاں — صرف سرکاری ذرائع سے</p></header>
 <main>
-<div class="panel"><h2>1) امیدوار کا پروفائل</h2>
-<form id="profile">
-<label>تعلیم <input name="education" required placeholder="مثلاً Intermediate / BA"></label>
-<label>تعلیمی شعبہ <input name="field" placeholder="مثلاً ICS, Arts, English"></label>
-<label>نمبر فیصد <input name="marks_percent" type="number" min="0" max="100" step=".1"></label>
-<label>عمر <input name="age" type="number" min="14" max="100"></label>
-<label>ڈومیسائل <input name="domicile" placeholder="مثلاً D.G. Khan"></label>
-<label>ضلع <input name="district" placeholder="مثلاً Lahore"></label>
-<label>جنس <select name="gender"><option value="">منتخب کریں</option><option>Male</option><option>Female</option><option>Other</option></select></label>
-<label>تجربہ (سال) <input name="experience_years" type="number" min="0" step=".5" value="0"></label>
-<label>جاب کی قسم <select name="category"><option value="">تمام اقسام</option><option>Government</option><option>Private</option><option>Internship</option><option>Remote</option><option>Overseas</option></select></label>
-<label>Skills <input name="skills" placeholder="Computer, typing, communication"></label>
-</form>
-<button id="analyze">AI پروفائل چیک</button><div id="analysis"></div></div>
-<div class="panel"><h2>2) دستیاب جابز</h2>
-<label>Keyword <input id="q" placeholder="مثلاً clerk, teacher, IT"></label>
-<label>City <input id="city" placeholder="مثلاً Lahore (API filter slug)"></label>
-<button id="load">جابز تلاش کریں</button><div id="jobs"></div>
-</div>
-<div class="panel"><h2>3) آفیشل پورٹلز</h2><div id="portals">لوڈ ہو رہا ہے…</div></div>
-<div class="panel notice"><b>احتیاط:</b> Rozgar 360 AI خود recruitment authority نہیں۔ ہر درخواست سے پہلے official advertisement، eligibility، آخری تاریخ اور fee کو متعلقہ ادارے کی ویب سائٹ پر دوبارہ verify کریں۔ کسی فرد کو نوکری دلوانے کے نام پر رقم نہ دیں۔</div>
+<section class="panel">
+  <h2>اپنے لیے مناسب نوکری تلاش کریں</h2>
+  <form id="profile">
+    <label>تعلیم <span dir="ltr">(Qualification)</span>
+      <select name="qualification"><option value="">منتخب کریں</option><option value="matric">Matric — میٹرک</option><option value="inter">Inter — انٹر</option><option value="bachelor">Bachelor — بیچلر</option><option value="master">Master — ماسٹر</option></select></label>
+    <label>عمر <span dir="ltr">(Age)</span><input name="age" type="number" inputmode="numeric" min="14" max="80" placeholder="24"></label>
+    <label>شہر <span dir="ltr">(City)</span><input name="city" list="cities" dir="ltr" placeholder="Islamabad"></label>
+    <label>تجربہ، سال <span dir="ltr">(Experience)</span><input name="experience" type="number" inputmode="decimal" min="0" max="60" step="0.5" placeholder="0"></label>
+    <label>تلاش <span dir="ltr">(Keyword)</span><input name="q" dir="ltr" placeholder="clerk, driver, engineer"></label>
+    <datalist id="cities"><option>Islamabad</option><option>Rawalpindi</option><option>Lahore</option><option>Karachi</option><option>Peshawar</option><option>Quetta</option><option>Gwadar</option><option>Multan</option><option>Faisalabad</option><option>Hyderabad</option><option>Muzaffarabad</option><option>Gilgit</option><option>Taftan</option></datalist>
+    <div class="actions"><button type="submit">✓ میرے لیے نوکریاں دکھائیں</button><button type="reset" class="plain">صاف کریں</button></div>
+  </form>
+</section>
+
+<div id="status" role="status">سرکاری ویب سائٹس سے نوکریاں آ رہی ہیں…</div>
+<div id="jobs" class="grid"></div>
+<p><button id="more" class="plain hidden">مزید نوکریاں دکھائیں</button></p>
+
+<section class="panel hidden" id="noticePanel">
+  <h2>دیگر سرکاری اشتہارات</h2>
+  <p class="org">ان میں تعلیم اور عمر صرف اشتہار کے اندر لکھی ہے، اس لیے میچ اسکور نہیں دیا گیا۔</p>
+  <div id="notices" class="grid"></div>
+  <p><button id="moreNotices" class="plain hidden">تمام اشتہارات دکھائیں</button></p>
+</section>
+
+<section class="panel sources"><h2>ذرائع کی صورتحال</h2><div id="sources">…</div></section>
+<section class="panel warn"><b>احتیاط:</b> میچ اسکور صرف رہنمائی ہے۔ درخواست سے پہلے سرکاری اشتہار میں اہلیت، ڈومیسائل، آخری تاریخ اور فیس ضرور دیکھیں۔ نوکری دلوانے کے نام پر کسی کو رقم نہ دیں۔</section>
 </main>
 <script>
-const API=(window.ROZGAR_API_BASE||"").replace(/\/$/,"");
-function profileData(){const fd=new FormData(document.getElementById("profile"));const o=Object.fromEntries(fd.entries());["age","marks_percent","experience_years"].forEach(k=>{o[k]=o[k]===""?null:Number(o[k])});return o}
-document.getElementById("analyze").onclick=async()=>{const out=document.getElementById("analysis");out.textContent="AI جانچ جاری ہے…";try{const r=await fetch(API+"/api/eligibility",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(profileData())});const d=await r.json();out.textContent=d.analysis||d.detail||"جواب نہیں ملا";if(d.disclaimer)out.textContent+="\n\n"+d.disclaimer}catch(e){out.textContent="Backend سے رابطہ نہیں ہوا۔ سرور چلائیں۔"}};
-async function loadJobs(){const out=document.getElementById("jobs");out.textContent="اصل ڈیٹا سورس سے جابز آ رہی ہیں…";try{const p=new URLSearchParams({q:document.getElementById("q").value,city:document.getElementById("city").value,per_page:"50"});const r=await fetch(API+"/api/jobs?"+p);const d=await r.json();out.innerHTML="";if(!d.jobs||!d.jobs.length){out.textContent=d.message||"کوئی تصدیق شدہ جاب نہیں ملی۔";return}d.jobs.forEach(j=>{const el=document.createElement("div");el.className="job";const title=document.createElement("h3");title.textContent=j.title;const org=document.createElement("p");org.textContent=j.organization+" — "+j.location;const dl=document.createElement("p");dl.textContent="آخری تاریخ: "+j.deadline;const source=document.createElement("a");source.href=j.official_source_url;source.target="_blank";source.rel="noopener noreferrer";source.textContent="اصل سرکاری اشتہار";const apply=document.createElement("a");apply.href=j.apply_url;apply.target="_blank";apply.rel="noopener noreferrer";apply.textContent=" | Apply portal";const credit=document.createElement("p");const cr=document.createElement("a");cr.href=j.listing_source_url;cr.target="_blank";cr.rel="noopener noreferrer";cr.textContent="Source: "+j.source_name;credit.append(cr);el.append(title,org,dl,source,apply,credit);out.append(el)})}catch(e){out.textContent="جاب API سے رابطہ ناکام؛ کوئی فرضی جاب نہیں دکھائی گئی۔"}}
-document.getElementById("load").onclick=loadJobs;
-["q","city"].forEach(id=>document.getElementById(id).addEventListener("keydown",e=>{if(e.key==="Enter")loadJobs()}));
-loadJobs();
-(async()=>{try{const d=await(await fetch(API+"/api/sources")).json();const box=document.getElementById("portals");box.innerHTML="";d.official_portals.forEach(p=>{const a=document.createElement("a");a.href=p.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=p.name;const row=document.createElement("p");row.append(a);box.append(row)})}catch(e){document.getElementById("portals").textContent="Backend چلنے کے بعد official portal links ظاہر ہوں گے۔"}})();
-</script></body></html>
+const $=id=>document.getElementById(id);
+let jobs=[],notices=[],shown=0,allNotices=false,request=0;
+
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+function link(url,text,cls){const a=el("a",text,cls);if(/^https:\/\//.test(url))a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a}
+function deadline(d){
+  if(!d)return "اشتہار میں دیکھیں";
+  const today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Karachi"});
+  const nice=new Date(d+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+  return d===today?nice+" — آج آخری دن":nice;
+}
+
+function jobCard(j){
+  const c=el("article",null,"card");
+  if(j.score!=null)c.append(el("span",j.score+"% میچ","score"+(j.score>=75?"":j.score>=50?" mid":" low")));
+  c.append(el("h3",j.title,"en"),el("p",j.organization,"org en"));
+  const chips=el("div",null,"chips");
+  [j.scale,j.vacancies,j.source_name].filter(Boolean).forEach(t=>{const s=el("span",t);s.dir="ltr";chips.append(s)});
+  c.append(chips);
+  const dl=el("dl");
+  const age=j.min_age&&j.max_age?j.min_age+" سے "+j.max_age+" سال":j.max_age?"زیادہ سے زیادہ "+j.max_age+" سال":j.min_age?"کم از کم "+j.min_age+" سال":"";
+  [["شہر",j.city],["تعلیم",j.qualification],["عمر",age],["تجربہ",j.experience],["ڈومیسائل",j.domicile.join("، ")],["آخری تاریخ",deadline(j.deadline)]].forEach(([k,v])=>{
+    const dd=el("dd",v||"اشتہار میں دیکھیں");dl.append(el("dt",k),dd)});
+  c.append(dl);
+  if(j.reasons){const ul=el("ul");j.reasons.forEach(r=>ul.append(el("li",(r.ok===true?"✅ ":r.ok===false?"❌ ":"⚠️ ")+r.text)));c.append(ul)}
+  c.append(link(j.apply_url,"سرکاری اشتہار اور درخواست","btn"));
+  return c;
+}
+function noticeCard(n){
+  const c=el("article",null,"card");
+  c.append(el("h3",n.title,"en"),el("p",n.organization,"org"),el("p",n.source_name+" · آخری تاریخ: "+deadline(n.deadline),"org"),link(n.apply_url,"سرکاری اشتہار دیکھیں","btn"));
+  return c;
+}
+function showMore(){
+  jobs.slice(shown,shown+20).forEach(j=>$("jobs").append(jobCard(j)));
+  shown+=20;$("more").classList.toggle("hidden",shown>=jobs.length);
+}
+function showNotices(){
+  $("notices").replaceChildren(...notices.slice(0,allNotices?notices.length:6).map(noticeCard));
+  $("moreNotices").classList.toggle("hidden",allNotices||notices.length<=6);
+  $("noticePanel").classList.toggle("hidden",!notices.length);
+}
+function showSources(list){
+  const words={ok:n=>"✅ لائیو — "+n,empty:()=>"ℹ️ اس وقت کوئی کھلا اشتہار نہیں",error:n=>"❌ اس وقت لائیو نہیں پڑھا جا سکا"+(n?" (پچھلا ڈیٹا دکھایا جا رہا ہے)":""),manual:()=>"⚠️ لائیو دستیاب نہیں، ویب سائٹ خود دیکھیں"};
+  $("sources").replaceChildren(...list.map(s=>{const p=el("p");p.append(link(s.url,s.name),el("span",words[s.status](s.count)));return p}));
+}
+async function load(){
+  const mine=++request;
+  const params=new URLSearchParams([...new FormData($("profile"))].filter(([,v])=>v.trim()!==""));
+  $("status").textContent="سرکاری ویب سائٹس سے نوکریاں آ رہی ہیں…";
+  try{
+    const r=await fetch("/api/jobs?"+params);
+    if(!r.ok)throw new Error(r.status);
+    const d=await r.json();
+    if(mine!==request)return;
+    jobs=d.jobs;notices=d.notices;shown=0;allNotices=false;$("jobs").replaceChildren();
+    $("status").textContent=!jobs.length?"اس تلاش کے لیے کوئی سرکاری نوکری نہیں ملی۔":d.matched?jobs.length+" سرکاری نوکریاں — سب سے مناسب پہلے":jobs.length+" سرکاری نوکریاں — قریبی آخری تاریخ پہلے";
+    showMore();showNotices();showSources(d.sources);
+  }catch(e){
+    if(mine===request)$("status").textContent="نوکریاں لوڈ نہیں ہو سکیں۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔";
+  }
+}
+$("profile").addEventListener("submit",e=>{e.preventDefault();if($("profile").reportValidity())load()});
+$("profile").addEventListener("reset",()=>setTimeout(load));
+$("more").onclick=showMore;
+$("moreNotices").onclick=()=>{allNotices=true;showNotices()};
+load();
+</script>
+</body>
+</html>
